@@ -8,10 +8,10 @@ using UnityEngine.SceneManagement;
 public class PlayerInfo : MonoBehaviour
 {
     private Vector3 _respawnPoint = Vector3.zero;
-    private Vector3 _hookPoint = Vector3.zero;
+    private Hook _hookPoint = null;
     
     public Vector3 respawnPoint => _respawnPoint;
-    public Vector3 hookPoint => _hookPoint;
+    public Hook hookPoint => _hookPoint;
 
     [SerializeField] private string[] _nonLevels;
     public string lastLevelScene = "";
@@ -51,9 +51,13 @@ public class PlayerInfo : MonoBehaviour
         _respawnPoint = newPoint;
     }
 
-    public void UpdateHook(Vector3 newPoint)
+    public void UpdateHook(Hook newPoint)
     {
-        _hookPoint = newPoint;
+        if (newPoint is null) {_hookPoint = null; return; }
+        if (_hookPoint is null) { _hookPoint = newPoint; return; }
+        if (Vector3.Distance(transform.position, _hookPoint.transform.position) 
+            > Vector3.Distance(transform.position, newPoint.transform.position))
+            _hookPoint = newPoint;
     }
 
     private void OnDestroy()

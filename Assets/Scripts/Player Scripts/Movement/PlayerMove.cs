@@ -9,7 +9,7 @@ public class PlayerMove : MonoBehaviour
     public bool printStates;
     public enum state
     {
-        grounded, jumping, midair, diving, divelanding, walled, boosting, bonked, bonklanding
+        grounded, jumping, midair, diving, divelanding, walled, boosting, bonked, bonklanding, shooting
     }
     private enum restriction
     {
@@ -257,7 +257,8 @@ public class PlayerMove : MonoBehaviour
         stateTransitionStarted = false;
     }
 
-    private void UpdateState(state newstate, bool doAction = true)
+    // NEVER CALL THIS EXTERNALLY UNLESS YOU'RE SURE
+    public void UpdateState(state newstate, bool doAction = true)
     {
         if (printStates) Debug.Log(newstate.ToString() + " state");
         prevState = playerState;
@@ -265,6 +266,7 @@ public class PlayerMove : MonoBehaviour
         _animation.UpdateAnimationState(newstate, prevState);
         if (doAction) StateAction(newstate);
     }
+
     private void StateAction(state newstate)
     {
         switch (newstate)

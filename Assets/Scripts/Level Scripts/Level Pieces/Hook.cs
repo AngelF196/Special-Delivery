@@ -5,14 +5,16 @@ using UnityEngine;
 
 public class Hook : MonoBehaviour
 {
-    PlayerInfo playerInfo;
+    private PlayerInfo playerInfo;
+    [SerializeField] private SpriteRenderer _sr;
+    private bool isEnabled = true;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.transform.parent.gameObject.tag.ToString() == "Player")
         {
             playerInfo = collision.transform.parent.gameObject.GetComponent<PlayerInfo>();
-            playerInfo.UpdateHook(transform.position);
+            playerInfo.UpdateHook(this);
         }
 
     }
@@ -20,7 +22,7 @@ public class Hook : MonoBehaviour
     {
         if (collision.transform.parent.gameObject.tag.ToString() == "Player")
         {
-            playerInfo.UpdateHook(transform.position);
+            playerInfo.UpdateHook(this);
         }
     }
 
@@ -28,8 +30,22 @@ public class Hook : MonoBehaviour
     {
         if (collision.transform.parent.gameObject.tag.ToString() == "Player")
         {
-            playerInfo.UpdateHook(Vector3.zero);
+            playerInfo.UpdateHook(null);
             playerInfo = null;
         }
+    }
+
+    public IEnumerator CoolDown()
+    {
+        isEnabled = false;
+        _sr.color = Color.gray;
+        yield return new WaitForSeconds(3);
+        isEnabled = true;
+        _sr.color = Color.white;
+    }
+
+    public bool GetEnabled()
+    {
+        return isEnabled;
     }
 }

@@ -7,6 +7,7 @@ public class Hookshot : MonoBehaviour
     private PlayerInfo playerInfo;
     private PlayerInput playerInput;
     private PlayerBoost playerBoost;
+    private PlayerMove playerMove;
     private Rigidbody2D rb;
 
     [SerializeField] private bool moving = false;
@@ -16,6 +17,7 @@ public class Hookshot : MonoBehaviour
         playerInfo = GetComponent<PlayerInfo>();
         playerInput = GetComponent<PlayerInput>();
         playerBoost = GetComponent<PlayerBoost>();
+        playerMove = GetComponent<PlayerMove>();
         rb = GetComponent<Rigidbody2D>();
     }
 
@@ -35,36 +37,39 @@ public class Hookshot : MonoBehaviour
 
     private void Hookshoot()
     {
-        Debug.Log("test");
-        if (playerInfo.hookPoint == Vector3.zero) return;
+        if (playerInfo.hookPoint is null || playerInfo.hookPoint.GetEnabled() == false) return;
+        if (playerInfo.hookPoint.transform.position == Vector3.zero) return;
 
-        Vector2 DistDiff = new Vector2(playerInfo.hookPoint.x - transform.position.x,
-            playerInfo.hookPoint.y - transform.position.y);
+        Vector2 DistDiff = new Vector2(playerInfo.hookPoint.transform.position.x - transform.position.x,
+            playerInfo.hookPoint.transform.position.y - transform.position.y);
 
         float distance = Mathf.Sqrt((DistDiff.x*DistDiff.x)+(DistDiff.y*DistDiff.y));
         float angle = Mathf.Atan2(DistDiff.y, DistDiff.x);
 
         Debug.Log($"Angle in Degrees: {angle}, Distance: {distance}");
 
-        float snappedAngle = Mathf.Round(angle/(Mathf.PI/4)) * Mathf.PI/4;
-        Debug.Log($"Closest angle: {snappedAngle}");
-        HookMove(snappedAngle, distance);
+        //float snappedAngle = Mathf.Round(angle/(Mathf.PI/4)) * Mathf.PI/4;
+        //Debug.Log($"Closest angle: {snappedAngle}");
+        HookMove(angle, distance);
     }
 
     private void HookMove(float snappedAngle, float distance)
     {
-        int speed = Mathf.RoundToInt(playerBoost.CurrentMaxSpeed() - 2);
+        playerMove.UpdateState(PlayerMove.state.shooting, false);
+        StartCoroutine(playerInfo.hookPoint.CoolDown());
+        int speed = Mathf.RoundToInt(playerBoost.CurrentMaxSpeed());
         time = distance / speed;
 
         Vector2 direction = new Vector2(Mathf.Cos(snappedAngle), Mathf.Sin(snappedAngle));
-        rb.gravityScale = 0;
         moving = true;
+        rb.bodyType = RigidbodyType2D.Kinematic;
         rb.velocity = direction * speed;
     }
 
     private void Hookstop()
     {
-        rb.gravityScale = 2;
+        rb.bodyType = RigidbodyType2D.Dynamic;
         moving = false;
+        playerMove.UpdateState(PlayerMove.state.midair, false);
     }
 }
