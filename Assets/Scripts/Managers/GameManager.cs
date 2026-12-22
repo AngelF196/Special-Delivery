@@ -64,23 +64,20 @@ public class GameManager : MonoBehaviour
 
     public void EnteredConversation()
     {
-        // _pm.enabled = false;
-        _playerInputActions.FindAction("Move").Disable();
-        _playerInputActions.FindAction("Look").Disable();
-        _playerInputActions.FindAction("Jump").Disable();
-        _playerInputActions.FindAction("Flip").Disable();
-        _playerInputActions.FindAction("Dive Action").Disable();
+        // _playerMap.Disable();
+        // _uiMap.Enable();
+        // Such a stupid fix, why did this work and not disabling the player input map?
+        Locator.Instance.PlayerMove.enabled = false;
+        Debug.Log("enteredConversation event invoked");
     }
 
     public void ExitedConversation()
     {
-        // _pm.enabled = true;
-        
-        _playerInputActions.FindAction("Move").Enable();
-        _playerInputActions.FindAction("Look").Enable();
-        _playerInputActions.FindAction("Jump").Enable();
-        _playerInputActions.FindAction("Flip").Enable();
-        _playerInputActions.FindAction("Dive Action").Enable();
+        // _playerMap.Enable();
+        // _uiMap.Disable();
+        // I guess I'll just disable player movement until the conversation's finished
+        Locator.Instance.PlayerMove.enabled = true;
+        Debug.Log("endedConversation event invoked");
     }
 
     // Event method added to the gamePausedEvent event

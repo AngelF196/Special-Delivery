@@ -6,20 +6,19 @@ using UnityEngine.Events;
 
 public abstract class BaseNPC : MonoBehaviour, IInteractable
 {
-    [SerializeField] private KeyCode _interactKey = KeyCode.E;
     [SerializeField] private SpriteRenderer _interactSprite;
     private const float INTERACT_DISTANCE = 2.5f;
     private Transform _playerTransform;
     private PlayerMove _playerMovementState;
     private PlayerInput _playerInput;
-    private DialogueController _dc;
+    protected DialogueController _dialogueController;
 
     private void Start()
     {
         _playerTransform = Locator.Instance.PlayerMove.gameObject.transform;
         _playerMovementState = Locator.Instance.PlayerMove;
         _playerInput = Locator.Instance.PlayerMove.gameObject.GetComponent<PlayerInput>();
-        _dc = Locator.Instance.DialogueController;
+        _dialogueController = Locator.Instance.DialogueController;
     }
 
     // Update is called once per frame
@@ -41,11 +40,7 @@ public abstract class BaseNPC : MonoBehaviour, IInteractable
 
     private bool WithinGroundedInteractDistance()
     {
-        if (_playerMovementState.currentState == PlayerMove.state.grounded && Vector2.Distance(_playerTransform.position, transform.position) < INTERACT_DISTANCE)
-        {
-            return true;
-        }
-        return false;
+        return _playerMovementState.currentState == PlayerMove.state.grounded && Vector2.Distance(_playerTransform.position, transform.position) < INTERACT_DISTANCE;
     }
 
     public void respondToInteract()

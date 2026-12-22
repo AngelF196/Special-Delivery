@@ -51,6 +51,11 @@ public class DialogueController : MonoBehaviour
         startQuest.AddListener(Locator.Instance.QuestManager.QuestStarted);
     }
 
+    private void OnDestroy()
+    {
+        startQuest.RemoveAllListeners();
+    }
+
     public void DisplayNextLine(Conversation conversation)
     {
         // After intreracting with the NPC, check if there' nothing in its Queue
@@ -99,13 +104,18 @@ public class DialogueController : MonoBehaviour
         _leftCharacterPortrait.sprite = convo.leftSpeaker.normalSprite;
         _rightCharacterPortrait.sprite = convo.rightSpeaker.normalSprite;
 
+        Locator.Instance.GameManager.EnteredConversation();
+
         _isInConvo = true;
         _canActivateQuest = convo.activateQuest;
         
-        if (convo.questToActivate != null)
-            _questObj = convo.questToActivate;
-        // else
-        //     throw new NullReferenceException("A quest will be activated after this conversation, but there is no quest object assigned to the conversation with this character.");
+        if (_canActivateQuest)
+        {
+            if (convo.questToActivate != null)
+                _questObj = convo.questToActivate;
+            // else
+            //     throw new NullReferenceException("A quest will be activated after this conversation, but there is no quest object assigned to the conversation with this character.");
+        }
     }
 
     // Now a recursive function that can probably support any number of follow-up conversations
@@ -125,6 +135,7 @@ public class DialogueController : MonoBehaviour
             gameObject.SetActive(false);
         }
 
+        Locator.Instance.GameManager.ExitedConversation();
         StartQuest();
         _isInConvo = false;
         _index = 0;
