@@ -107,13 +107,14 @@ public class PlayerMove : MonoBehaviour
 
     private void FixedUpdate()
     {
-        localVelocity = _rb.velocity - platformVelocity;
-        Action();
-
-        if (platformVelocity.y != 0 && currentState == state.grounded)
+        if (currentState == state.grounded)
         {
             _rb.velocity = new Vector2 (_rb.velocity.x, platformVelocity.y);
         }
+
+        localVelocity = _rb.velocity - platformVelocity;
+
+        Action();
 
         if (playerState == state.divelanding)
         {
@@ -511,7 +512,6 @@ public class PlayerMove : MonoBehaviour
     {
         if (facingLeft) _rb.velocity = new Vector2(bonkX, bonkY);
         else _rb.velocity = new Vector2(-bonkX, bonkY);
-        
     }
 
     public void SetRigidBodyVelocity(Vector2 targetVelocity)

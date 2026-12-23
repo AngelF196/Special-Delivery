@@ -112,7 +112,7 @@ public class PlayerBoost : MonoBehaviour
 
     private void EnforceSpeed()
     {
-        float speed = Mathf.Abs(_rb.velocity.x);
+        float speed = Mathf.Abs(_baseMovement.localVelocity.x);
 
         if (_baseMovement.currentState == PlayerMove.state.walled && wallBufferTimer > 0)
         {

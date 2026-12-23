@@ -9,20 +9,26 @@ public class SteadyMove : MonoBehaviour
     [SerializeField] private Vector2 _direction;
     private Rigidbody2D _rb;
     private PlayerMove _player;
-    [SerializeField] private Vector2 _platformVelocity = Vector2.zero;
+    private Vector2 _previousPosition;
+    private Vector2 _platformVelocity;
+
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
-        _platformVelocity = _direction * _velocity;
+        _previousPosition = _rb.position;
     }
 
-    void FixedUpdate()
+    private void FixedUpdate()
     {
+        // Measure how fast the platform actually moved
+        Vector2 currentPosition = _rb.position;
+        _platformVelocity = (currentPosition - _previousPosition)
+                            / Time.fixedDeltaTime;
+        _previousPosition = currentPosition;
 
-        _platformVelocity = _direction * _velocity;
-
-        _rb.MovePosition(_rb.position + _platformVelocity * Time.fixedDeltaTime);
-
+        // Request the next movement
+        _rb.MovePosition(_rb.position + _direction * _velocity
+                         * Time.fixedDeltaTime);
 
         if (_player != null)
         {
