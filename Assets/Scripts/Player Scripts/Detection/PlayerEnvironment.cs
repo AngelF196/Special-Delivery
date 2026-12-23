@@ -47,17 +47,22 @@ public class PlayerEnvironment : MonoBehaviour
     public bool FloorDetect()
     {
         RaycastHit2D floor = Physics2D.BoxCast(transform.position - floorBoxOrigin, boxSize, 0, -transform.up, castDistance, floorLayer);
-        if (floor)
-        {
-            if (floor.collider.tag != "Moving Platform")
-                _player.ClearPlatformVelocity();
 
-            return true;
+        /*if (floor)
+        {
+            Debug.Log(
+                $"Floor detected: {floor.collider.name}, " +
+                $"Tag: {floor.collider.tag}, " +
+                $"Normal: {floor.normal}"
+            );
         }
         else
         {
+            Debug.Log($"FLOOR MISS: Player Y={transform.position.y}, " +
+                      $"Cast Distance={castDistance}");
             return false;
-        }
+        }*/
+        return floor;
     }
     public int WallDirectionDetect()
     {

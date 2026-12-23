@@ -907,7 +907,7 @@ PrefabInstance:
       objectReference: {fileID: -944628639613478452, guid: a13e9993466fdbf469999dafe5415a88, type: 3}
     - target: {fileID: 8969086695725268206, guid: 843edeaf7dcbf6b4abd9230786d76934, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -1.6043053
+      value: -1.6043034
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2167,7 +2167,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectToSpawn: {fileID: 1068670423688342190}
-  spawnsPerMin: 30
+  spawnsPerMin: 46.6
   spawnPoint: {fileID: 134941584}
   spawnAngle: 0
   startOnLoad: 1
@@ -2201,6 +2201,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2787148706623868235, guid: 505ef2b1fb1a86b4c9f0a0c1e41dee55, type: 3}
+      propertyPath: boxSize.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2787148706623868235, guid: 505ef2b1fb1a86b4c9f0a0c1e41dee55, type: 3}
+      propertyPath: floorBoxOrigin.y
+      value: 0.787
+      objectReference: {fileID: 0}
     - target: {fileID: 2846266206293639556, guid: 505ef2b1fb1a86b4c9f0a0c1e41dee55, type: 3}
       propertyPath: printStates
       value: 1
@@ -5825,7 +5833,7 @@ PrefabInstance:
       objectReference: {fileID: 147554570}
     - target: {fileID: 2617136640707468766, guid: 6976640fa49843043a6bf3479d1d87af, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.3447013
+      value: -1.3448925
       objectReference: {fileID: 0}
     - target: {fileID: 2617136640707468766, guid: 6976640fa49843043a6bf3479d1d87af, type: 3}
       propertyPath: m_LocalPosition.y
@@ -6078,9 +6086,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b059b6360f4a8541997ba37ce7234a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _velocity: 2.94
-  _direction: {x: 0, y: -1}
-  _platformVelocity: {x: 0, y: 0}
+  _velocity: 4.37
+  _direction: {x: 0, y: 1}
 --- !u!50 &8465925664744196467
 Rigidbody2D:
   serializedVersion: 4
@@ -6106,7 +6113,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 1
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

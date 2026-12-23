@@ -62,12 +62,14 @@ public class PlayerMove : MonoBehaviour
 
     // References
     private Rigidbody2D _rb;
+    private BoxCollider2D _boxCollider;
     PlayerBoost _boost;
     PlayerEnvironment _collision;
     PlayerInput _inputs;
     PlayerAnimation _animation;
 
     //misc shit
+    private int ground_misses = 0; // Used for grounded -> midair
     private state playerState;
     private state prevState;
     private float storedSpeed;
@@ -90,6 +92,7 @@ public class PlayerMove : MonoBehaviour
         _boost = GetComponent<PlayerBoost>();
         _inputs = GetComponent<PlayerInput>();
         _collision = GetComponent<PlayerEnvironment>();
+        _boxCollider = GetComponent<BoxCollider2D>();
         _animation = GetComponentInChildren<PlayerAnimation>();
 
         hasFlipped = false;
@@ -146,10 +149,17 @@ public class PlayerMove : MonoBehaviour
                 HorizontalMovement(restriction.none);
 
                 if (_inputs.saysJump) UpdateState(state.jumping);
-                
-                if (_collision.FloorDetect() == false) //Covers if going straight from ground to airborne
+
+                ContactPoint2D[] contact_array = new ContactPoint2D[16];
+                if (_collision.FloorDetect() == false && 
+                    _boxCollider.GetContacts(contact_array) == 0) //Covers if going straight from ground to airborne
                 {
-                    UpdateState(state.midair);
+                    if (++ground_misses >= 3)
+                    {
+                        Debug.Log(ground_misses);
+                        ground_misses = 0;
+                        UpdateState(state.midair);
+                    }
                 }
                 if (_inputs.saysDive) UpdateState(state.diving);
                 
