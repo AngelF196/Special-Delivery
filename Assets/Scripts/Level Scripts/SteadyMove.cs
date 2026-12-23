@@ -9,25 +9,21 @@ public class SteadyMove : MonoBehaviour
     [SerializeField] private Vector2 _direction;
     private Rigidbody2D _rb;
     private PlayerMove _player;
-    private Vector2 _prevPosition = Vector2.zero;
-    private Vector2 _currentPosition = Vector2.zero;
-    private Vector2 _deltaPosition = Vector2.zero;
     [SerializeField] private Vector2 _platformVelocity = Vector2.zero;
-    private void Start()
+    private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
-        _currentPosition = transform.position;
+        _platformVelocity = _direction * _velocity;
     }
 
     void FixedUpdate()
     {
-        _rb.MovePosition(_rb.position + _direction * _velocity * Time.fixedDeltaTime);
 
-        _prevPosition = _currentPosition;
-        _currentPosition = _rb.position;
+        _platformVelocity = _direction * _velocity;
 
-        _deltaPosition = _currentPosition - _prevPosition;
-        _platformVelocity = _deltaPosition/Time.fixedDeltaTime;
+        _rb.MovePosition(_rb.position + _platformVelocity * Time.fixedDeltaTime);
+
+
         if (_player != null)
         {
             _player.SetPlatformVelocity(_platformVelocity);
@@ -42,12 +38,7 @@ public class SteadyMove : MonoBehaviour
             if (collision.contacts[0].normal.y <= -0.7f)
             {
                 _player = collision.gameObject.GetComponent<PlayerMove>();
-
-                // Transfer velocity only if the player knows they're grounded
-                if (_player.currentState == PlayerMove.state.grounded)
-                {
-                    _player.SetRigidBodyVelocity(_player.GetComponent<Rigidbody2D>().velocity + _platformVelocity);
-                }
+                _player.SetPlatformVelocity(_platformVelocity);
             }
         }
     }
@@ -56,7 +47,6 @@ public class SteadyMove : MonoBehaviour
     {
         if (collision.gameObject.tag == "Player" && _player is not null)
         {
-            _player.SetPlatformVelocity(Vector2.zero);
             _player = null;
         }
     }

@@ -11,6 +11,8 @@ TagManager:
   - StarterNPC
   - Stamp
   - Hook
+  - Manager
+  - Moving Platform
   layers:
   - Default
   - TransparentFX

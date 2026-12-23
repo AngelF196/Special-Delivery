@@ -5,7 +5,6 @@ using UnityEngine.Playables;
 
 public class PlayerEnvironment : MonoBehaviour
 {
-
     [Header("Collision Layers")]
     [SerializeField] private LayerMask floorLayer;
     [SerializeField] private LayerMask wallLayer;
@@ -23,6 +22,14 @@ public class PlayerEnvironment : MonoBehaviour
     private float wallTimer;
     [SerializeField] private float wallBuffer;
     [SerializeField] public bool DetectWalls;
+
+    private PlayerMove _player;
+
+    private void Start()
+    {
+        _player = GetComponent<PlayerMove>();
+    }
+
     private void FixedUpdate()
     {
         if (!DetectWalls)
@@ -39,8 +46,12 @@ public class PlayerEnvironment : MonoBehaviour
     }
     public bool FloorDetect()
     {
-        if (Physics2D.BoxCast(transform.position - floorBoxOrigin, boxSize, 0, -transform.up, castDistance, floorLayer))
+        RaycastHit2D floor = Physics2D.BoxCast(transform.position - floorBoxOrigin, boxSize, 0, -transform.up, castDistance, floorLayer);
+        if (floor)
         {
+            if (floor.collider.tag != "Moving Platform")
+                _player.ClearPlatformVelocity();
+
             return true;
         }
         else
