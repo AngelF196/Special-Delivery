@@ -488,8 +488,9 @@ public class PlayerMove : MonoBehaviour
         }
         else //ground dive
         {
-            if (facingLeft) _rb.velocity = new Vector2(_rb.velocity.x - groundDiveLength, groundDiveHeight);
-            else _rb.velocity = new Vector2(_rb.velocity.x + groundDiveLength, groundDiveHeight);
+            float platformCarryY = Mathf.Max(0f, platformVelocity.y); // No negative influence
+            if (facingLeft) _rb.velocity = new Vector2(_rb.velocity.x - groundDiveLength, groundDiveHeight + platformCarryY);
+            else _rb.velocity = new Vector2(_rb.velocity.x + groundDiveLength, groundDiveHeight + platformCarryY);
         }
         _inputs.Consume(PlayerInput.Action.dive);
         hasDived = true;
@@ -502,7 +503,8 @@ public class PlayerMove : MonoBehaviour
         if (facingLeft) direction = -1;
         else direction = 1;
 
-        _rb.velocity = new Vector2(direction * _boost.CurrentMaxSpeed(), diveSpringHeight);
+        float platformCarryY = Mathf.Max(0f, platformVelocity.y); // No negative influence
+        _rb.velocity = new Vector2(direction * _boost.CurrentMaxSpeed(), diveSpringHeight + platformCarryY);
         
         _inputs.Consume(PlayerInput.Action.flip);
         _inputs.Consume(PlayerInput.Action.dive);

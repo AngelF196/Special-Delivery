@@ -48,6 +48,9 @@ public class PlayerEnvironment : MonoBehaviour
     {
         RaycastHit2D floor = Physics2D.BoxCast(transform.position - floorBoxOrigin, boxSize, 0, -transform.up, castDistance, floorLayer);
 
+        if (floor && floor.collider.tag != "Moving Platform")
+            _player.ClearPlatformVelocity();
+
         /*if (floor)
         {
             Debug.Log(

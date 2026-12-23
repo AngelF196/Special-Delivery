@@ -23,11 +23,12 @@ public class PlayerSnap : MonoBehaviour
         Vector2 collisionPoint = collision.contacts[0].point;
 
         //Platform snapping
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Floor Collision"))
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Floor Collision") &&
+            collision.gameObject.tag != "Moving Platform")
         {
             if (collisionPoint.y > transform.position.y) return;
 
-            //Negative Values WILL break this
+            // Negative Values WILL break this, ensure levels are never in negative coordinates
             float pointDiff = transform.position.y - collisionPoint.y;
             if (pointDiff < _snapLimit && _playerMove.currentState == PlayerMove.state.midair && _rb.velocity.y <= 0)
             {
