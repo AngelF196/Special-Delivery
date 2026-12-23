@@ -40,8 +40,9 @@ public class SteadyMove : MonoBehaviour
     {
         if (collision.gameObject.tag == "Player")
         {
-            // Player is on top of the platform
-            if (collision.contacts[0].normal.y <= -0.7f)
+            // Player is on top of the platform or on its side
+            if (collision.contacts[0].normal.y <= -0.7f ||
+                Mathf.Abs(collision.contacts[0].normal.x) == 1)
             {
                 _player = collision.gameObject.GetComponent<PlayerMove>();
                 _player.SetPlatformVelocity(_platformVelocity);

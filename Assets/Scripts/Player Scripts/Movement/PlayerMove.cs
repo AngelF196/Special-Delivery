@@ -21,7 +21,7 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private float decelRate;
     [SerializeField] private float diveLandDecel;
     [SerializeField] private float maxSpeed;
-    [SerializeField] private Vector2 platformVelocity = Vector2.zero;
+    [SerializeField] public Vector2 platformVelocity = Vector2.zero;
     private float acceleration;
 
     [Header("Air Variables")]
@@ -150,13 +150,20 @@ public class PlayerMove : MonoBehaviour
 
                 if (_inputs.saysJump) UpdateState(state.jumping);
 
-                ContactPoint2D[] contact_array = new ContactPoint2D[16];
-                if (_collision.FloorDetect() == false && 
-                    _boxCollider.GetContacts(contact_array) == 0) //Covers if going straight from ground to airborne
+                ContactPoint2D[] contact_array = new ContactPoint2D[4];
+                bool stable_ground = false;
+                if (_collision.FloorDetect() == false) //Covers if going straight from ground to airborne
                 {
-                    if (++ground_misses >= 3)
+                    _boxCollider.GetContacts(contact_array);
+                    for (int i = 0; i < contact_array.Length; i++) // If any contacts are ground we are standing on
+                    {                                               // cancel the transition 
+                        if (contact_array[i].normal.y == 1f) {
+                            stable_ground = true; break;
+                        }
+                    }
+
+                    if (!stable_ground && ++ground_misses >= 3)
                     {
-                        Debug.Log(ground_misses);
                         ground_misses = 0;
                         UpdateState(state.midair);
                     }
@@ -395,16 +402,16 @@ public class PlayerMove : MonoBehaviour
         {
             if (!hasWallDashed)
             {
-                _rb.velocity = new Vector2(0, wallDashForce + (_boost.boostStage * 2));
+                _rb.velocity = new Vector2(0, wallDashForce + platformVelocity.y + (_boost.boostStage * 2));
                 hasWallDashed = true;
                 _animation.WallClimbAnimation();
             }
             _inputs.Consume(PlayerInput.Action.flip);
             _inputs.Consume(PlayerInput.Action.dive);
         }
-        if (_collision.WallDirectionDetect() == _inputs.RawDirections.x && _rb.velocity.y < 0) //wall slide
+        else if (_collision.WallDirectionDetect() == _inputs.RawDirections.x && localVelocity.y < 0) //wall slide
         {
-            _rb.velocity = new Vector2(0, -wallSlideSpeed);
+            _rb.velocity = new Vector2(0, -wallSlideSpeed + platformVelocity.y);
             holdingTowardsWall = true;
         }
         else //move away from wall
@@ -443,8 +450,8 @@ public class PlayerMove : MonoBehaviour
                 else jumpX = -_collision.WallDirectionDetect() * _boost.CurrentMaxSpeed(); // boost wall jump
 
                 jumpY = wallJumpMult * jumpForce;
-                // jumpX += platformVelocity.x;
-                // jumpY += platformCarryY;
+                jumpX += platformVelocity.x;
+                jumpY += platformCarryY;
                 break;
 
             case state.midair:
@@ -541,5 +548,6 @@ public class PlayerMove : MonoBehaviour
     public void ClearPlatformVelocity()
     {
         platformVelocity = Vector2.zero;
+        Debug.Log("Cleared");
     }
 }

@@ -48,8 +48,11 @@ public class PlayerEnvironment : MonoBehaviour
     {
         RaycastHit2D floor = Physics2D.BoxCast(transform.position - floorBoxOrigin, boxSize, 0, -transform.up, castDistance, floorLayer);
 
-        if (floor && floor.collider.tag != "Moving Platform")
-            _player.ClearPlatformVelocity();
+        if (_player.platformVelocity != Vector2.zero)
+        {
+            if (floor && floor.collider.tag != "Moving Platform")
+                _player.ClearPlatformVelocity();
+        }
 
         /*if (floor)
         {
@@ -71,6 +74,15 @@ public class PlayerEnvironment : MonoBehaviour
     {
         RaycastHit2D leftwallcast = Physics2D.BoxCast(transform.position + wallBoxOrigin, wallBoxSize, 0, -transform.right, leftCastDistance, wallLayer);
         RaycastHit2D rightwallcast = Physics2D.BoxCast(transform.position + wallBoxOrigin, wallBoxSize, 0, transform.right, rightCastDistance, wallLayer);
+
+        if (_player.platformVelocity != Vector2.zero)
+        {
+            if (leftwallcast && leftwallcast.collider.tag != "Moving Platform")
+                _player.ClearPlatformVelocity();
+            else if (rightwallcast && rightwallcast.collider.tag != "Moving Platform")
+                _player.ClearPlatformVelocity();
+        }
+
         if (DetectWalls)
         {
             if (leftwallcast && rightwallcast)
